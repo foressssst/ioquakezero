@@ -2195,11 +2195,12 @@ static void ST_DrawPage(void) {
         int preview = st.crosshairPreviewRow;
         float previewY = ST_RowY(preview);
         float previewH = stLayout[preview].h;
+        float previewTop = frameTop + STR_SECTION_PAD;
 
-        ST_DrawCrosshairPanel(stLayout[preview].x, MAX(previewY, frameTop), stLayout[preview].w, previewH, &clip);
-        if (previewY < frameTop) {
-            clip.y += previewH;
-            clip.h -= previewH;
+        ST_DrawCrosshairPanel(stLayout[preview].x, MAX(previewY, previewTop), stLayout[preview].w, previewH, &clip);
+        if (previewY <= previewTop) {
+            clip.y += STR_SECTION_PAD + previewH;
+            clip.h -= STR_SECTION_PAD + previewH;
         }
     }
 
