@@ -448,8 +448,10 @@ void CG_StreamerState(void) {
     CS_Int("clientNum", cg.clientNum);
     CS_Bool("spectator", (ps->pm_flags & PMF_FOLLOW) || ps->persistant[PERS_TEAM] == TEAM_SPECTATOR ? qtrue : qfalse);
     CS_String("state", CS_MatchState());
-    CS_Bool("paused", cgs.pauseEnd ? qtrue : qfalse);
-    CS_Int("pauseEnd", cgs.pauseEnd);
+    // paused while CS_PAUSE_START_TIME is set (pause and countdown); the end time alone can be a leftover
+    // from the last unpause on retail servers, or 0 for a pause with no set length
+    CS_Bool("paused", cgs.freezeEnd ? qtrue : qfalse);
+    CS_Int("pauseEnd", cgs.freezeEnd ? cgs.pauseEnd : 0);
     CS_Int("levelStartTime", cgs.levelStartTime);
     CS_Int("elapsed", cg.time - cgs.levelStartTime);
 
